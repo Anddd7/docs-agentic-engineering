@@ -1,0 +1,499 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <!-- Blueprint grid pattern -->
+    <pattern id="grid-minor" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1a3a5c" stroke-width="0.4" opacity="0.5"/>
+    </pattern>
+    <pattern id="grid-major" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="url(#grid-minor)"/>
+      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#1a3a5c" stroke-width="0.9" opacity="0.7"/>
+    </pattern>
+
+    <!-- Glow filters -->
+    <filter id="glow-cyan">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-amber">
+      <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="drop-shadow">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#00d4ff" flood-opacity="0.3"/>
+    </filter>
+
+    <!-- Clip paths -->
+    <clipPath id="main-clip">
+      <rect x="0" y="0" width="1600" height="900"/>
+    </clipPath>
+
+    <!-- Gradient definitions -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#020d1a;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#041828;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="s1-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#003a5c;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#004d7a;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="s2-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#003d3d;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#005050;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="s3-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#3a2000;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#4d2d00;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="header-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#001428;stop-opacity:1"/>
+      <stop offset="50%" style="stop-color:#002040;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#001428;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="outcome-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#1a0030;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#200040;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="spine-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:0.8"/>
+      <stop offset="50%" style="stop-color:#00ffcc;stop-opacity:0.8"/>
+      <stop offset="100%" style="stop-color:#ffaa00;stop-opacity:0.8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- BACKGROUND -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <rect width="1600" height="900" fill="url(#bg-grad)"/>
+  <rect width="1600" height="900" fill="url(#grid-major)" opacity="0.6"/>
+
+  <!-- Corner crosshairs -->
+  <g stroke="#00d4ff" stroke-width="1" opacity="0.4">
+    <!-- TL -->
+    <line x1="30" y1="20" x2="30" y2="60"/><line x1="20" y1="30" x2="60" y2="30"/>
+    <!-- TR -->
+    <line x1="1570" y1="20" x2="1570" y2="60"/><line x1="1540" y1="30" x2="1580" y2="30"/>
+    <!-- BL -->
+    <line x1="30" y1="880" x2="30" y2="840"/><line x1="20" y1="870" x2="60" y2="870"/>
+    <!-- BR -->
+    <line x1="1570" y1="880" x2="1570" y2="840"/><line x1="1540" y1="870" x2="1580" y2="870"/>
+  </g>
+
+  <!-- Corner metadata -->
+  <text x="22" y="16" font-family="'Courier New', monospace" font-size="9" fill="#00d4ff" opacity="0.5">SYS-AE-001</text>
+  <text x="1430" y="16" font-family="'Courier New', monospace" font-size="9" fill="#00d4ff" opacity="0.5" text-anchor="end">REV: 3.0 // INTERNAL</text>
+  <text x="22" y="894" font-family="'Courier New', monospace" font-size="9" fill="#00d4ff" opacity="0.5">比例: 1:1 // 蓝图模式</text>
+  <text x="1578" y="894" font-family="'Courier New', monospace" font-size="9" fill="#00d4ff" opacity="0.5" text-anchor="end">&#x25A0; 智能体工程系列</text>
+
+  <!-- Horizontal ruler ticks top -->
+  <g stroke="#00d4ff" stroke-width="0.5" opacity="0.25">
+    <line x1="100" y1="0" x2="100" y2="8"/>
+    <line x1="200" y1="0" x2="200" y2="8"/>
+    <line x1="300" y1="0" x2="300" y2="8"/>
+    <line x1="400" y1="0" x2="400" y2="8"/>
+    <line x1="500" y1="0" x2="500" y2="8"/>
+    <line x1="600" y1="0" x2="600" y2="8"/>
+    <line x1="700" y1="0" x2="700" y2="8"/>
+    <line x1="800" y1="0" x2="800" y2="8"/>
+    <line x1="900" y1="0" x2="900" y2="8"/>
+    <line x1="1000" y1="0" x2="1000" y2="8"/>
+    <line x1="1100" y1="0" x2="1100" y2="8"/>
+    <line x1="1200" y1="0" x2="1200" y2="8"/>
+    <line x1="1300" y1="0" x2="1300" y2="8"/>
+    <line x1="1400" y1="0" x2="1400" y2="8"/>
+    <line x1="1500" y1="0" x2="1500" y2="8"/>
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- HEADER SECTION -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <rect x="40" y="22" width="1520" height="90" fill="url(#header-grad)" rx="2"
+        stroke="#00d4ff" stroke-width="1.5" opacity="0.95"/>
+  <!-- Header accent line -->
+  <rect x="40" y="22" width="6" height="90" fill="#00d4ff" rx="1"/>
+  <rect x="1554" y="22" width="6" height="90" fill="#00d4ff" rx="1"/>
+
+  <!-- Title -->
+  <text x="800" y="54" font-family="'Courier New', monospace" font-size="11" fill="#00d4ff"
+        text-anchor="middle" letter-spacing="4" opacity="0.8">&#x25B6; 结构拆解 // 系统架构</text>
+  <text x="800" y="82" font-family="Arial, sans-serif" font-size="28" font-weight="900"
+        fill="#ffffff" text-anchor="middle" letter-spacing="2" filter="url(#glow-cyan)">智能体工程</text>
+  <text x="800" y="102" font-family="'Courier New', monospace" font-size="13" fill="#00ffcc"
+        text-anchor="middle" letter-spacing="2">内部系列分享 // 三模块系统</text>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- QUOTE BANNER -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <rect x="40" y="122" width="1520" height="36" fill="#001428" rx="2"
+        stroke="#00d4ff" stroke-width="0.8" opacity="0.7"/>
+  <text x="800" y="145" font-family="'Courier New', monospace" font-size="12" fill="#ffcc00"
+        text-anchor="middle" font-style="italic" filter="url(#glow-amber)">
+    &#x275D; AI 不会取代工程师，但会使用 AI 的工程师会取代不会使用的人。&#x275E;
+  </text>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- CENTRAL SPINE (vertical structural axis) -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- Spine line -->
+  <line x1="800" y1="168" x2="800" y2="750" stroke="url(#spine-grad)" stroke-width="3" opacity="0.6"/>
+  <!-- Spine label -->
+  <text x="815" y="460" font-family="'Courier New', monospace" font-size="9" fill="#00d4ff"
+        opacity="0.4" transform="rotate(90, 815, 460)" text-anchor="middle" letter-spacing="2">智能体技术栈轴线</text>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- SESSION 1 — CONTEXT ENGINEERING -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- Main block -->
+  <rect x="55" y="170" width="1490" height="172" fill="url(#s1-grad)" rx="3"
+        stroke="#00d4ff" stroke-width="1.5"/>
+  <!-- Left accent bar -->
+  <rect x="55" y="170" width="5" height="172" fill="#00d4ff" rx="1"/>
+
+  <!-- Session badge -->
+  <rect x="70" y="182" width="110" height="28" fill="#00d4ff" rx="2"/>
+  <text x="125" y="201" font-family="'Courier New', monospace" font-size="11" font-weight="bold"
+        fill="#001428" text-anchor="middle" letter-spacing="2">第 01 场</text>
+
+  <!-- Session title -->
+  <text x="200" y="197" font-family="Arial, sans-serif" font-size="20" font-weight="900"
+        fill="#ffffff" letter-spacing="1">上下文工程</text>
+  <!-- Tagline -->
+  <text x="200" y="218" font-family="'Courier New', monospace" font-size="10" fill="#00d4ff"
+        font-style="italic">&#x275D; Prompt 是新的高级语言。你的工作，是把它写好。&#x275E;</text>
+
+  <!-- Divider -->
+  <line x1="70" y1="228" x2="1530" y2="228" stroke="#00d4ff" stroke-width="0.6" opacity="0.4"/>
+
+  <!-- Sub-components row -->
+  <!-- Component 1: Paradigm -->
+  <rect x="70" y="236" width="220" height="92" fill="#001f3d" rx="3" stroke="#00d4ff" stroke-width="1"/>
+  <rect x="70" y="236" width="220" height="6" fill="#00d4ff" rx="1"/>
+  <text x="180" y="258" font-family="'Courier New', monospace" font-size="9" fill="#00d4ff"
+        text-anchor="middle" letter-spacing="2">&#x25A0; 范式迁移</text>
+  <text x="180" y="276" font-family="Arial, sans-serif" font-size="11" fill="#ffffff"
+        text-anchor="middle">Prompt &gt; Python &gt; Binary</text>
+  <text x="180" y="294" font-family="'Courier New', monospace" font-size="9" fill="#aaddff"
+        text-anchor="middle">新的编程层</text>
+  <text x="180" y="310" font-family="'Courier New', monospace" font-size="9" fill="#aaddff"
+        text-anchor="middle">位于代码抽象之上</text>
+
+  <!-- Callout line from component 1 -->
+  <line x1="290" y1="282" x2="320" y2="282" stroke="#00d4ff" stroke-width="0.8" stroke-dasharray="4,3" opacity="0.5"/>
+
+  <!-- Component 2: Context Architecture -->
+  <rect x="320" y="236" width="270" height="92" fill="#001f3d" rx="3" stroke="#00d4ff" stroke-width="1"/>
+  <rect x="320" y="236" width="270" height="6" fill="#00aaff" rx="1"/>
+  <text x="455" y="258" font-family="'Courier New', monospace" font-size="9" fill="#00aaff"
+        text-anchor="middle" letter-spacing="2">&#x25A0; 上下文架构</text>
+  <text x="455" y="276" font-family="Arial, sans-serif" font-size="10" fill="#ffffff"
+        text-anchor="middle">Commands · Agents · Tools</text>
+  <text x="455" y="292" font-family="Arial, sans-serif" font-size="10" fill="#ffffff"
+        text-anchor="middle">MCP · Memory · Vector DB</text>
+  <text x="455" y="310" font-family="'Courier New', monospace" font-size="9" fill="#aaddff"
+        text-anchor="middle">核心架构层</text>
+
+  <!-- Callout line -->
+  <line x1="590" y1="282" x2="620" y2="282" stroke="#00d4ff" stroke-width="0.8" stroke-dasharray="4,3" opacity="0.5"/>
+
+  <!-- Component 3: Progressive Disclosure -->
+  <rect x="620" y="236" width="220" height="92" fill="#001f3d" rx="3" stroke="#00d4ff" stroke-width="1"/>
+  <rect x="620" y="236" width="220" height="6" fill="#00ccff" rx="1"/>
+  <text x="730" y="258" font-family="'Courier New', monospace" font-size="9" fill="#00ccff"
+        text-anchor="middle" letter-spacing="2">&#x25A0; 渐进披露</text>
+  <text x="730" y="276" font-family="Arial, sans-serif" font-size="11" fill="#ffffff"
+        text-anchor="middle">渐进式上下文</text>
+  <text x="730" y="294" font-family="'Courier New', monospace" font-size="9" fill="#aaddff"
+        text-anchor="middle">只在需要时给 AI</text>
+  <text x="730" y="310" font-family="'Courier New', monospace" font-size="9" fill="#aaddff"
+        text-anchor="middle">恰好需要的信息</text>
+
+  <!-- Callout line -->
+  <line x1="840" y1="282" x2="870" y2="282" stroke="#00d4ff" stroke-width="0.8" stroke-dasharray="4,3" opacity="0.5"/>
+
+  <!-- Component 4: Live Demo -->
+  <rect x="870" y="236" width="320" height="92" fill="#001f3d" rx="3" stroke="#00d4ff" stroke-width="1"/>
+  <rect x="870" y="236" width="320" height="6" fill="#00ffee" rx="1"/>
+  <text x="1030" y="258" font-family="'Courier New', monospace" font-size="9" fill="#00ffee"
+        text-anchor="middle" letter-spacing="2">&#x25A0; 现场演示</text>
+  <text x="1030" y="276" font-family="Arial, sans-serif" font-size="10" fill="#ffffff"
+        text-anchor="middle">&#x1F52C; Infographic Generator</text>
+  <text x="1030" y="292" font-family="Arial, sans-serif" font-size="10" fill="#ffffff"
+        text-anchor="middle">&#x1F52C; Awesome Copilot</text>
+  <text x="1030" y="310" font-family="'Courier New', monospace" font-size="9" fill="#aaddff"
+        text-anchor="middle">上下文设计案例</text>
+
+  <!-- Dimension annotation S1 -->
+  <line x1="1210" y1="170" x2="1530" y2="170" stroke="#00d4ff" stroke-width="0.5" opacity="0.3"/>
+  <line x1="1530" y1="170" x2="1530" y2="342" stroke="#00d4ff" stroke-width="0.5" opacity="0.3"/>
+  <text x="1540" y="260" font-family="'Courier New', monospace" font-size="9" fill="#00d4ff"
+        opacity="0.5" text-anchor="start">172px</text>
+  <line x1="1535" y1="170" x2="1545" y2="170" stroke="#00d4ff" stroke-width="0.5" opacity="0.3"/>
+  <line x1="1535" y1="342" x2="1545" y2="342" stroke="#00d4ff" stroke-width="0.5" opacity="0.3"/>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- SESSION 2 — AGENT ENGINEERING -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- Connector between sessions -->
+  <g opacity="0.5">
+    <line x1="200" y1="342" x2="200" y2="358" stroke="#00ffcc" stroke-width="1" stroke-dasharray="3,3"/>
+    <line x1="800" y1="342" x2="800" y2="358" stroke="#00ffcc" stroke-width="1.5"/>
+    <line x1="1400" y1="342" x2="1400" y2="358" stroke="#00ffcc" stroke-width="1" stroke-dasharray="3,3"/>
+    <polygon points="800,358 795,348 805,348" fill="#00ffcc"/>
+  </g>
+
+  <!-- Main block -->
+  <rect x="55" y="358" width="1490" height="172" fill="url(#s2-grad)" rx="3"
+        stroke="#00ffcc" stroke-width="1.5"/>
+  <!-- Left accent bar -->
+  <rect x="55" y="358" width="5" height="172" fill="#00ffcc" rx="1"/>
+
+  <!-- Session badge -->
+  <rect x="70" y="370" width="110" height="28" fill="#00ffcc" rx="2"/>
+  <text x="125" y="389" font-family="'Courier New', monospace" font-size="11" font-weight="bold"
+        fill="#001428" text-anchor="middle" letter-spacing="2">第 02 场</text>
+
+  <!-- Session title -->
+  <text x="200" y="385" font-family="Arial, sans-serif" font-size="20" font-weight="900"
+        fill="#ffffff" letter-spacing="1">智能体工程</text>
+  <!-- Tagline -->
+  <text x="200" y="406" font-family="'Courier New', monospace" font-size="10" fill="#00ffcc"
+        font-style="italic">&#x275D; Chatbot 负责回答，Agent 负责行动。&#x275E;</text>
+
+  <!-- Divider -->
+  <line x1="70" y1="416" x2="1530" y2="416" stroke="#00ffcc" stroke-width="0.6" opacity="0.4"/>
+
+  <!-- Sub-components row -->
+  <!-- Component 1: ChatBot vs Agent -->
+  <rect x="70" y="424" width="220" height="92" fill="#002020" rx="3" stroke="#00ffcc" stroke-width="1"/>
+  <rect x="70" y="424" width="220" height="6" fill="#00ffcc" rx="1"/>
+  <text x="180" y="446" font-family="'Courier New', monospace" font-size="9" fill="#00ffcc"
+        text-anchor="middle" letter-spacing="2">&#x25A0; 定义</text>
+  <text x="180" y="464" font-family="Arial, sans-serif" font-size="11" fill="#ffffff"
+        text-anchor="middle">ChatBot vs. Agent</text>
+  <text x="180" y="482" font-family="'Courier New', monospace" font-size="9" fill="#aaffee"
+        text-anchor="middle">对 agent 本质的</text>
+  <text x="180" y="498" font-family="'Courier New', monospace" font-size="9" fill="#aaffee"
+        text-anchor="middle">精确定义</text>
+
+  <!-- Callout line -->
+  <line x1="290" y1="470" x2="320" y2="470" stroke="#00ffcc" stroke-width="0.8" stroke-dasharray="4,3" opacity="0.5"/>
+
+  <!-- Component 2: ReAct Loop -->
+  <rect x="320" y="424" width="270" height="92" fill="#002020" rx="3" stroke="#00ffcc" stroke-width="1"/>
+  <rect x="320" y="424" width="270" height="6" fill="#00dd99" rx="1"/>
+  <text x="455" y="446" font-family="'Courier New', monospace" font-size="9" fill="#00dd99"
+        text-anchor="middle" letter-spacing="2">&#x25A0; REACT 循环</text>
+  <text x="455" y="464" font-family="Arial, sans-serif" font-size="10" fill="#ffffff"
+        text-anchor="middle">Observe &#x2192; Reason &#x2192; Act</text>
+  <text x="455" y="480" font-family="Arial, sans-serif" font-size="10" fill="#ffffff"
+        text-anchor="middle">&#x2192; Repeat</text>
+  <text x="455" y="498" font-family="'Courier New', monospace" font-size="9" fill="#aaffee"
+        text-anchor="middle">智能体循环的核心设计</text>
+
+  <!-- Callout line -->
+  <line x1="590" y1="470" x2="620" y2="470" stroke="#00ffcc" stroke-width="0.8" stroke-dasharray="4,3" opacity="0.5"/>
+
+  <!-- Component 3: Tool Decision -->
+  <rect x="620" y="424" width="220" height="92" fill="#002020" rx="3" stroke="#00ffcc" stroke-width="1"/>
+  <rect x="620" y="424" width="220" height="6" fill="#00bbff" rx="1"/>
+  <text x="730" y="446" font-family="'Courier New', monospace" font-size="9" fill="#00bbff"
+        text-anchor="middle" letter-spacing="2">&#x25A0; 工具逻辑</text>
+  <text x="730" y="464" font-family="Arial, sans-serif" font-size="11" fill="#ffffff"
+        text-anchor="middle">何时使用工具</text>
+  <text x="730" y="482" font-family="'Courier New', monospace" font-size="9" fill="#aaffee"
+        text-anchor="middle">决策逻辑：何时用工具</text>
+  <text x="730" y="498" font-family="'Courier New', monospace" font-size="9" fill="#aaffee"
+        text-anchor="middle">以及何时停止</text>
+
+  <!-- Callout line -->
+  <line x1="840" y1="470" x2="870" y2="470" stroke="#00ffcc" stroke-width="0.8" stroke-dasharray="4,3" opacity="0.5"/>
+
+  <!-- Component 4: Case Studies -->
+  <rect x="870" y="424" width="320" height="92" fill="#002020" rx="3" stroke="#00ffcc" stroke-width="1"/>
+  <rect x="870" y="424" width="320" height="6" fill="#00ffcc" rx="1"/>
+  <text x="1030" y="446" font-family="'Courier New', monospace" font-size="9" fill="#00ffcc"
+        text-anchor="middle" letter-spacing="2">&#x25A0; 案例分析</text>
+  <text x="1030" y="464" font-family="Arial, sans-serif" font-size="10" fill="#ffffff"
+        text-anchor="middle">&#x1F52C; nano-agent</text>
+  <text x="1030" y="480" font-family="Arial, sans-serif" font-size="10" fill="#ffffff"
+        text-anchor="middle">&#x1F52C; Oh My OpenAgent</text>
+  <text x="1030" y="498" font-family="'Courier New', monospace" font-size="9" fill="#aaffee"
+        text-anchor="middle">循环设计的实践案例</text>
+
+  <!-- Dimension annotation S2 -->
+  <line x1="1535" y1="358" x2="1545" y2="358" stroke="#00ffcc" stroke-width="0.5" opacity="0.3"/>
+  <line x1="1535" y1="530" x2="1545" y2="530" stroke="#00ffcc" stroke-width="0.5" opacity="0.3"/>
+  <line x1="1540" y1="358" x2="1540" y2="530" stroke="#00ffcc" stroke-width="0.5" opacity="0.3"/>
+  <text x="1550" y="448" font-family="'Courier New', monospace" font-size="9" fill="#00ffcc"
+        opacity="0.5" text-anchor="start">172px</text>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- SESSION 3 — HARNESS ENGINEERING -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- Connector between sessions -->
+  <g opacity="0.5">
+    <line x1="200" y1="530" x2="200" y2="546" stroke="#ffaa00" stroke-width="1" stroke-dasharray="3,3"/>
+    <line x1="800" y1="530" x2="800" y2="546" stroke="#ffaa00" stroke-width="1.5"/>
+    <line x1="1400" y1="530" x2="1400" y2="546" stroke="#ffaa00" stroke-width="1" stroke-dasharray="3,3"/>
+    <polygon points="800,546 795,536 805,536" fill="#ffaa00"/>
+  </g>
+
+  <!-- Main block -->
+  <rect x="55" y="546" width="1490" height="172" fill="url(#s3-grad)" rx="3"
+        stroke="#ffaa00" stroke-width="1.5"/>
+  <!-- Left accent bar -->
+  <rect x="55" y="546" width="5" height="172" fill="#ffaa00" rx="1"/>
+
+  <!-- Session badge -->
+  <rect x="70" y="558" width="110" height="28" fill="#ffaa00" rx="2"/>
+  <text x="125" y="577" font-family="'Courier New', monospace" font-size="11" font-weight="bold"
+        fill="#001428" text-anchor="middle" letter-spacing="2">第 03 场</text>
+
+  <!-- Session title -->
+  <text x="200" y="573" font-family="Arial, sans-serif" font-size="20" font-weight="900"
+        fill="#ffffff" letter-spacing="1">护栏工程</text>
+  <!-- Tagline -->
+  <text x="200" y="594" font-family="'Courier New', monospace" font-size="10" fill="#ffcc66"
+        font-style="italic">&#x275D; Prompt 是语言，工程纪律仍然是手艺。&#x275E;</text>
+
+  <!-- Divider -->
+  <line x1="70" y1="604" x2="1530" y2="604" stroke="#ffaa00" stroke-width="0.6" opacity="0.4"/>
+
+  <!-- Sub-components row -->
+  <!-- Component 1: Work-First Harness -->
+  <rect x="70" y="612" width="220" height="92" fill="#1a0d00" rx="3" stroke="#ffaa00" stroke-width="1"/>
+  <rect x="70" y="612" width="220" height="6" fill="#ffaa00" rx="1"/>
+  <text x="180" y="634" font-family="'Courier New', monospace" font-size="9" fill="#ffaa00"
+        text-anchor="middle" letter-spacing="2">&#x25A0; 先工作</text>
+  <text x="180" y="652" font-family="Arial, sans-serif" font-size="11" fill="#ffffff"
+        text-anchor="middle">以工作为先的 Harness</text>
+  <text x="180" y="670" font-family="'Courier New', monospace" font-size="9" fill="#ffddaa"
+        text-anchor="middle">让 agents 能安全且</text>
+  <text x="180" y="686" font-family="'Courier New', monospace" font-size="9" fill="#ffddaa"
+        text-anchor="middle">高效地进入日常工作</text>
+
+  <!-- Callout line -->
+  <line x1="290" y1="658" x2="320" y2="658" stroke="#ffaa00" stroke-width="0.8" stroke-dasharray="4,3" opacity="0.5"/>
+
+  <!-- Component 2: Reliable Controls -->
+  <rect x="320" y="612" width="270" height="92" fill="#1a0d00" rx="3" stroke="#ffaa00" stroke-width="1"/>
+  <rect x="320" y="612" width="270" height="6" fill="#ff8800" rx="1"/>
+  <text x="455" y="634" font-family="'Courier New', monospace" font-size="9" fill="#ff8800"
+        text-anchor="middle" letter-spacing="2">&#x25A0; 控制</text>
+  <text x="455" y="652" font-family="Arial, sans-serif" font-size="10" fill="#ffffff"
+        text-anchor="middle">Guardrails · Approval Points</text>
+  <text x="455" y="668" font-family="Arial, sans-serif" font-size="10" fill="#ffffff"
+        text-anchor="middle">运行边界</text>
+  <text x="455" y="686" font-family="'Courier New', monospace" font-size="9" fill="#ffddaa"
+        text-anchor="middle">可靠的安全控制</text>
+
+  <!-- Callout line -->
+  <line x1="590" y1="658" x2="620" y2="658" stroke="#ffaa00" stroke-width="0.8" stroke-dasharray="4,3" opacity="0.5"/>
+
+  <!-- Component 3: Spec-Driven Dev -->
+  <rect x="620" y="612" width="220" height="92" fill="#1a0d00" rx="3" stroke="#ffaa00" stroke-width="1"/>
+  <rect x="620" y="612" width="220" height="6" fill="#ffcc00" rx="1"/>
+  <text x="730" y="634" font-family="'Courier New', monospace" font-size="9" fill="#ffcc00"
+        text-anchor="middle" letter-spacing="2">&#x25A0; 规范驱动</text>
+  <text x="730" y="652" font-family="Arial, sans-serif" font-size="11" fill="#ffffff"
+        text-anchor="middle">Spec-Driven Dev</text>
+  <text x="730" y="670" font-family="'Courier New', monospace" font-size="9" fill="#ffddaa"
+        text-anchor="middle">一种让 agents 以纪律性</text>
+  <text x="730" y="686" font-family="'Courier New', monospace" font-size="9" fill="#ffddaa"
+        text-anchor="middle">方式运行的实践路径</text>
+
+  <!-- Callout line -->
+  <line x1="840" y1="658" x2="870" y2="658" stroke="#ffaa00" stroke-width="0.8" stroke-dasharray="4,3" opacity="0.5"/>
+
+  <!-- Component 4: Case Studies -->
+  <rect x="870" y="612" width="320" height="92" fill="#1a0d00" rx="3" stroke="#ffaa00" stroke-width="1"/>
+  <rect x="870" y="612" width="320" height="6" fill="#ffaa00" rx="1"/>
+  <text x="1030" y="634" font-family="'Courier New', monospace" font-size="9" fill="#ffaa00"
+        text-anchor="middle" letter-spacing="2">&#x25A0; 案例分析</text>
+  <text x="1030" y="652" font-family="Arial, sans-serif" font-size="10" fill="#ffffff"
+        text-anchor="middle">&#x1F52C; OpenSpec · skill-creator</text>
+  <text x="1030" y="668" font-family="Arial, sans-serif" font-size="10" fill="#ffffff"
+        text-anchor="middle">&#x1F4FA; agentic-support (Live)</text>
+  <text x="1030" y="686" font-family="'Courier New', monospace" font-size="9" fill="#ffddaa"
+        text-anchor="middle">工程纪律的实际落地</text>
+
+  <!-- Dimension annotation S3 -->
+  <line x1="1535" y1="546" x2="1545" y2="546" stroke="#ffaa00" stroke-width="0.5" opacity="0.3"/>
+  <line x1="1535" y1="718" x2="1545" y2="718" stroke="#ffaa00" stroke-width="0.5" opacity="0.3"/>
+  <line x1="1540" y1="546" x2="1540" y2="718" stroke="#ffaa00" stroke-width="0.5" opacity="0.3"/>
+  <text x="1550" y="636" font-family="'Courier New', monospace" font-size="9" fill="#ffaa00"
+        opacity="0.5" text-anchor="start">172px</text>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- OUTCOME SECTION -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- Connector to outcome -->
+  <g opacity="0.6">
+    <line x1="800" y1="718" x2="800" y2="734" stroke="#cc88ff" stroke-width="2"/>
+    <polygon points="800,734 794,724 806,724" fill="#cc88ff"/>
+  </g>
+
+  <!-- Outcome block -->
+  <rect x="55" y="734" width="1490" height="80" fill="url(#outcome-grad)" rx="3"
+        stroke="#cc88ff" stroke-width="1.5"/>
+  <rect x="55" y="734" width="5" height="80" fill="#cc88ff" rx="1"/>
+  <rect x="1540" y="734" width="5" height="80" fill="#cc88ff" rx="1"/>
+
+  <!-- Outcome badge -->
+  <rect x="70" y="748" width="140" height="24" fill="#cc88ff" rx="2"/>
+  <text x="140" y="764" font-family="'Courier New', monospace" font-size="10" font-weight="bold"
+        fill="#1a0030" text-anchor="middle" letter-spacing="2">&#x25CF; 收获</text>
+
+  <!-- Outcome text -->
+  <text x="800" y="760" font-family="Arial, sans-serif" font-size="14" font-weight="bold"
+        fill="#ffffff" text-anchor="middle">你将知道：何时使用 agents &#x2022; 如何把它们用好 &#x2022; 如何让它们安全且可维护</text>
+  <text x="800" y="800" font-family="'Courier New', monospace" font-size="11" fill="#cc88ff"
+        text-anchor="middle" letter-spacing="1">CONTEXT &#x2192; AGENT &#x2192; HARNESS // 完整智能体工程栈</text>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- RIGHT PANEL: LAYER LABELS (structural callout lines) -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- Layer 1 label -->
+  <line x1="1210" y1="256" x2="1260" y2="256" stroke="#00d4ff" stroke-width="1" opacity="0.6"/>
+  <circle cx="1210" cy="256" r="3" fill="#00d4ff" opacity="0.6"/>
+  <text x="1265" y="252" font-family="'Courier New', monospace" font-size="9" fill="#00d4ff" opacity="0.7">层级-01</text>
+  <text x="1265" y="263" font-family="'Courier New', monospace" font-size="8" fill="#aaddff" opacity="0.6">Context &amp; Prompt</text>
+
+  <!-- Layer 2 label -->
+  <line x1="1210" y1="444" x2="1260" y2="444" stroke="#00ffcc" stroke-width="1" opacity="0.6"/>
+  <circle cx="1210" cy="444" r="3" fill="#00ffcc" opacity="0.6"/>
+  <text x="1265" y="440" font-family="'Courier New', monospace" font-size="9" fill="#00ffcc" opacity="0.7">层级-02</text>
+  <text x="1265" y="451" font-family="'Courier New', monospace" font-size="8" fill="#aaffee" opacity="0.6">Agent Loop</text>
+
+  <!-- Layer 3 label -->
+  <line x1="1210" y1="632" x2="1260" y2="632" stroke="#ffaa00" stroke-width="1" opacity="0.6"/>
+  <circle cx="1210" cy="632" r="3" fill="#ffaa00" opacity="0.6"/>
+  <text x="1265" y="628" font-family="'Courier New', monospace" font-size="9" fill="#ffaa00" opacity="0.7">层级-03</text>
+  <text x="1265" y="639" font-family="'Courier New', monospace" font-size="8" fill="#ffddaa" opacity="0.6">安全 Harness</text>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- BOTTOM FOOTER -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <line x1="40" y1="826" x2="1560" y2="826" stroke="#00d4ff" stroke-width="0.5" opacity="0.3"/>
+  <text x="800" y="845" font-family="'Courier New', monospace" font-size="9" fill="#00d4ff"
+        text-anchor="middle" opacity="0.4" letter-spacing="3">
+    &#x25A0; 结构拆解 // 技术示意图 // 智能体工程内部系列 &#x25A0;
+  </text>
+
+  <!-- Decorative measurement lines left side -->
+  <g stroke="#00d4ff" stroke-width="0.5" opacity="0.2">
+    <line x1="20" y1="170" x2="50" y2="170"/>
+    <line x1="20" y1="342" x2="50" y2="342"/>
+    <line x1="20" y1="358" x2="50" y2="358"/>
+    <line x1="20" y1="530" x2="50" y2="530"/>
+    <line x1="20" y1="546" x2="50" y2="546"/>
+    <line x1="20" y1="718" x2="50" y2="718"/>
+    <line x1="35" y1="170" x2="35" y2="718"/>
+  </g>
+  <text x="14" y="260" font-family="'Courier New', monospace" font-size="8" fill="#00d4ff"
+        opacity="0.3" text-anchor="middle" transform="rotate(-90, 14, 260)">172</text>
+  <text x="14" y="444" font-family="'Courier New', monospace" font-size="8" fill="#00d4ff"
+        opacity="0.3" text-anchor="middle" transform="rotate(-90, 14, 444)">172</text>
+  <text x="14" y="632" font-family="'Courier New', monospace" font-size="8" fill="#00d4ff"
+        opacity="0.3" text-anchor="middle" transform="rotate(-90, 14, 632)">172</text>
+
+</svg>
